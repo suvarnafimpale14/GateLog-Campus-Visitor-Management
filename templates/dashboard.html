@@ -4,102 +4,454 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GateLog | Dashboard</title>
 
-    <title>GateLog Dashboard</title>
-
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            background: #f1f5f9;
             font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #0b1f3a;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 25px 18px;
+            color: white;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            margin-bottom: 40px;
+        }
+
+        .brand-icon {
+            background: #2563eb;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+        }
+
+        .brand h2 {
+            font-size: 23px;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #a9bdd6;
+            margin: 3px 0 0;
+        }
+
+        .menu-label {
+            font-size: 11px;
+            color: #91a4bd;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 20px 12px 12px;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #cbd5e1;
+            transition: 0.2s;
+        }
+
+        .menu-link:hover,
+        .menu-link.active {
+            background: #1e40af;
+            color: white;
+        }
+
+        .menu-link span {
+            font-size: 18px;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .topbar p {
+            color: #64748b;
+            margin: 0;
+        }
+
+        .admin-profile {
+            background: white;
+            padding: 10px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .admin-profile small {
+            color: #64748b;
+        }
+
+        .welcome-box {
+            background: linear-gradient(120deg, #1d4ed8, #0b1f3a);
+            color: white;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-box h2 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .welcome-box p {
+            color: #dbeafe;
+            margin: 0;
         }
 
         .stat-card {
             background: white;
+            border: none;
+            border-radius: 16px;
             padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+            height: 100%;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .blue {
+            background: #dbeafe;
+        }
+
+        .green {
+            background: #dcfce7;
+        }
+
+        .stat-card h3 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            color: #64748b;
+            margin: 0;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 30px 0 18px;
+        }
+
+        .action-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
             height: 100%;
         }
 
-        .stat-number {
-            font-size: 36px;
+        .action-card h5 {
             font-weight: bold;
-            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .action-card p {
+            color: #64748b;
+            font-size: 14px;
+            min-height: 40px;
+        }
+
+        .action-icon {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .btn-primary {
+            background: #1d4ed8;
+            border: none;
+            border-radius: 9px;
+            padding: 10px 18px;
+        }
+
+        .btn-primary:hover {
+            background: #1e40af;
+        }
+
+        .btn-outline-primary {
+            border-radius: 9px;
+            padding: 10px 18px;
+        }
+
+        .footer {
+            margin-top: 35px;
+            color: #94a3b8;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main-content {
+                margin-left: 200px;
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 15px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .menu-label,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .menu-link {
+                padding: 10px;
+                margin: 0;
+                font-size: 13px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .welcome-box {
+                padding: 22px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <nav class="navbar navbar-dark bg-primary px-4">
-        <span class="navbar-brand fw-bold">GateLog</span>
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-        <div class="text-white">
-            Welcome, {{ username }}
+        <div class="brand">
+            <div class="brand-icon">🚪</div>
+            <div>
+                <h2>GateLog</h2>
+                <p>Visitor Management</p>
+            </div>
+        </div>
 
-            <a href="{{ url_for('logout') }}"
-               class="btn btn-light btn-sm ms-3">
-                Logout
+        <p class="menu-label">Main Menu</p>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}" class="menu-link active">
+                <span>📊</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('visitors') }}" class="menu-link">
+                <span>👥</span> Visitors
+            </a>
+
+            <a href="{{ url_for('add_visitor') }}" class="menu-link">
+                <span>➕</span> Add Visitor
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="menu-link">
+                <span>🚪</span> Logout
             </a>
         </div>
-    </nav>
 
-    <main class="container py-5">
+    </aside>
 
-        <h2 class="mb-2">Campus Dashboard</h2>
+    <!-- Main Content -->
+    <main class="main-content">
 
-        <p class="text-secondary mb-4">
-            Monitor visitor entries and campus occupancy.
-        </p>
+        <!-- Top Header -->
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Monitor and manage campus visitors.</p>
+            </div>
 
-        <div class="row g-4">
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>{{ username }}</strong><br>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome-box">
+            <h2>Welcome back, {{ username }}! 👋</h2>
+            <p>Here's an overview of campus visitor activity.</p>
+        </section>
+
+        <!-- Statistics -->
+        <section class="row g-4">
 
             <div class="col-md-6">
                 <div class="stat-card">
-                    <h5>Visitors Today</h5>
-
-                    <div class="stat-number">
-                        {{ visitors_today }}
+                    <div class="stat-top">
+                        <p>Visitors Today</p>
+                        <div class="stat-icon blue">👥</div>
                     </div>
 
-                    <p class="text-secondary mb-0">
-                        Total entries recorded today
-                    </p>
+                    <h3>{{ visitors_today }}</h3>
+                    <p>Total visitor entries recorded today</p>
                 </div>
             </div>
 
             <div class="col-md-6">
                 <div class="stat-card">
-                    <h5>Currently Inside</h5>
-
-                    <div class="stat-number">
-                        {{ visitors_inside }}
+                    <div class="stat-top">
+                        <p>Currently Inside</p>
+                        <div class="stat-icon green">🏢</div>
                     </div>
 
-                    <p class="text-secondary mb-0">
-                        Visitors who have not exited
-                    </p>
+                    <h3>{{ visitors_inside }}</h3>
+                    <p>Visitors who have not exited yet</p>
                 </div>
             </div>
 
-        </div>
+        </section>
 
-        <div class="alert alert-info mt-4">
-            Dashboard connected to the GateLog database.
-            Visitor management features are coming next.
-        </div>
+        <!-- Quick Actions -->
+        <h3 class="section-title">Quick Actions</h3>
 
-        <div class="mt-4">
-    <a href="{{ url_for('add_visitor') }}"
-       class="btn btn-primary">
-        + Record New Visitor
-    </a>
-</div>
+        <section class="row g-4">
+
+            <div class="col-md-6">
+                <div class="action-card">
+                    <div class="action-icon">➕</div>
+                    <h5>Register New Visitor</h5>
+                    <p>Record visitor details and create a new entry.</p>
+
+                    <a href="{{ url_for('add_visitor') }}"
+                       class="btn btn-primary">
+                        Add Visitor
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="action-card">
+                    <div class="action-icon">📋</div>
+                    <h5>Visitor Records</h5>
+                    <p>View visitor records and manage exit status.</p>
+
+                    <a href="{{ url_for('visitors') }}"
+                       class="btn btn-outline-primary">
+                        View Visitors
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="footer">
+            GateLog &copy; 2026 | Campus Visitor Management System
+        </div>
 
     </main>
 
